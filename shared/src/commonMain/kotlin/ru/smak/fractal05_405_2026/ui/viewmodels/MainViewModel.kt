@@ -26,7 +26,8 @@ class MainViewModel: ViewModel() {
 
     fun onCanvasSizeChange(size: IntSize) {
         if (size.width <= 0 || size.height <= 0) return
-        plane = plane.copy(width = size.width, height = size.height)
+        plane = plane.expandToRatio(size.width.toDouble() / size.height)
+            .copy(width = size.width, height = size.height)
     }
 
     fun addSelectionPoint(point: Offset) {
@@ -41,6 +42,7 @@ class MainViewModel: ViewModel() {
             val yMin = Converter.yScrToCrt(selectionRect.bottomRight!!.y, plane)
 
             plane = plane.copy(xMin, xMax, yMin, yMax)
+                .expandToRatio(plane.width.toDouble() / plane.height)
 
         }
 
