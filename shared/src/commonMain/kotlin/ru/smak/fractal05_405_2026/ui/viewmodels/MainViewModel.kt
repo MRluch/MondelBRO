@@ -13,12 +13,16 @@ import ru.smak.fractal05_405_2026.ui.rendering.Rect
 import kotlin.collections.copy
 
 class MainViewModel: ViewModel() {
-    var plane: Plane by mutableStateOf(Plane(
-        -2.0,
-        1.0,
-        -1.0,
-        1.0
-    ))
+    private var base: Plane by mutableStateOf(
+        Plane(
+            -2.0,
+            1.0,
+            -1.0,
+            1.0
+        )
+    )
+
+    var plane: Plane by mutableStateOf(base)
 
     var showSelection by mutableStateOf(false)
 
@@ -26,7 +30,7 @@ class MainViewModel: ViewModel() {
 
     fun onCanvasSizeChange(size: IntSize) {
         if (size.width <= 0 || size.height <= 0) return
-        plane = plane.expandToRatio(size.width.toDouble() / size.height)
+        plane = base.expandToRatio(size.width.toDouble() / size.height)
             .copy(width = size.width, height = size.height)
     }
 
@@ -40,9 +44,9 @@ class MainViewModel: ViewModel() {
             val yMax = Converter.yScrToCrt(selectionRect.topLeft!!.y, plane)
             val xMax = Converter.xScrToCrt(selectionRect.bottomRight!!.x, plane)
             val yMin = Converter.yScrToCrt(selectionRect.bottomRight!!.y, plane)
-
-            plane = plane.copy(xMin, xMax, yMin, yMax)
-                .expandToRatio(plane.width.toDouble() / plane.height)
+            base = base.copy(xMin, xMax, yMin, yMax)
+            plane = base.expandToRatio(plane.width.toDouble() / plane.height)
+                .copy(width = plane.width, height = plane.height)
 
         }
 
