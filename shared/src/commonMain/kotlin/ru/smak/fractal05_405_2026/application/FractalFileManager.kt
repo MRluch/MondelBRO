@@ -6,8 +6,11 @@ import io.github.vinceglb.filekit.writeString
 import ru.smak.fractal05_405_2026.domain.Plane
 import io.github.vinceglb.filekit.readString
 import io.github.vinceglb.filekit.dialogs.openFilePicker
+import io.github.vinceglb.filekit.dialogs.FileKitType
 
 object FractalFileManager {
+
+    //TODO: сохранение в png и jpg
 
     suspend fun save(plane: Plane): Boolean {
         return try {
@@ -26,7 +29,7 @@ object FractalFileManager {
 
     suspend fun load(): Plane? {
         return try {
-            val file = FileKit.openFilePicker(allowedExtensions = setOf("frac")) ?: return null
+            val file = FileKit.openFilePicker(type = FileKitType.File("frac")) ?: return null
             val parts = file.readString().split(",")
 
             if (parts.size == 4) {
