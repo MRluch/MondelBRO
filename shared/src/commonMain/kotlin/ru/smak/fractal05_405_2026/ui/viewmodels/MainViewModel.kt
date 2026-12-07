@@ -8,6 +8,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.ViewModel
 import ru.smak.fractal05_405_2026.application.Converter
 import ru.smak.fractal05_405_2026.domain.AlgebraicFractal
+import ru.smak.fractal05_405_2026.domain.Complex
 import ru.smak.fractal05_405_2026.domain.Plane
 import ru.smak.fractal05_405_2026.ui.rendering.Rect
 import kotlin.collections.copy
@@ -28,6 +29,8 @@ class MainViewModel: ViewModel() {
 
     var selectionRect by mutableStateOf(Rect())
 
+    var juliaPoint: Complex? by mutableStateOf(null)
+
     fun onCanvasSizeChange(size: IntSize) {
         if (size.width <= 0 || size.height <= 0) return
         plane = base.expandToRatio(size.width.toDouble() / size.height)
@@ -47,9 +50,14 @@ class MainViewModel: ViewModel() {
             base = base.copy(xMin, xMax, yMin, yMax)
             plane = base.expandToRatio(plane.width.toDouble() / plane.height)
                 .copy(width = plane.width, height = plane.height)
-
         }
-
         selectionRect = selectionRect.clear()
+    }
+
+    fun selectJuliaPoint(pos: Offset) {
+        juliaPoint = Complex(
+            Converter.xScrToCrt(pos.x, plane),
+            Converter.yScrToCrt(pos.y, plane)
+        )
     }
 }
