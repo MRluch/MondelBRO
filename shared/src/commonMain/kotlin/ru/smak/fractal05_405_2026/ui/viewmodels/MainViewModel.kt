@@ -12,6 +12,9 @@ import ru.smak.fractal05_405_2026.domain.Complex
 import ru.smak.fractal05_405_2026.domain.Plane
 import ru.smak.fractal05_405_2026.ui.rendering.Rect
 import kotlin.collections.copy
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
+import ru.smak.fractal05_405_2026.application.FractalFileManager
 
 class MainViewModel: ViewModel() {
     private var base: Plane by mutableStateOf(
@@ -59,5 +62,21 @@ class MainViewModel: ViewModel() {
             Converter.xScrToCrt(pos.x, plane),
             Converter.yScrToCrt(pos.y, plane)
         )
+    fun saveToFile() {
+        viewModelScope.launch {
+            FractalFileManager.save(plane)
+        }
+    }
+
+    fun loadFromFile() {
+        viewModelScope.launch {
+            val loadedPlane = FractalFileManager.load()
+            if (loadedPlane != null) {
+                plane = loadedPlane.copy(
+                    width = plane.width,
+                    height = plane.height
+                )
+            }
+        }
     }
 }
